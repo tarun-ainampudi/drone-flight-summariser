@@ -28,7 +28,7 @@ class DroneTracker:
         # True when only inside
         return boundary.contains(point)
 
-    def is_in_noflyzone(self, curr_position):
+    def distance_to_noflyzones(self, curr_position):
         data = []
         threshold_distance = self.plan.rules.max_speed_mps * 5
         for i in self.plan.no_fly_zones:
@@ -39,17 +39,21 @@ class DroneTracker:
                     "name": i.name,
                     "distance": distance
                 })
+        return data
 
     def distance_to_waypoints(self, curr_position):
         radius = self.plan.rules.waypoint_radius_m
+        threshold_distance = self.plan.rules.max_speed_mps * 10
         data = []
         for i in self.plan.waypoints:
             center = (i.lat, i.lon)
             distance = self.distance(curr_position, center) - radius
-            data.append({
-                "id": i.id,
-                "distance": distance
-            })
+            if distance < threshold_distance:
+                data.append({
+                    "id": i.id,
+                    "distance": distance
+                })
+        return data
 
     def distance_from_home(self, curr_position):
         home = (self.plan.home.lat, self.plan.home.lon)

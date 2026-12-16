@@ -7,30 +7,28 @@ import json
 
 def parse_plan_file(file_path):
     if not check_exists(file_path):
-        print_error(f"{file_path} is missing")
-        return
+        return None
     if not file_path.endswith(".json"):
         print_error("Expected JSON file")
-        return
+        return None
 
     with open(file_path, "r") as f:
         data = f.read()
         obj, reason = validate_event(MissionPlan, json.loads(data))
         if reason:
             print_error(reason)
-            return
+            return None
         else:
             print_info(f"Parsed JSON Plan: {file_path}")
             return obj
 
 def parse_log_file(file_path):
     if not check_exists(file_path):
-        print_error(f"{file_path} is missing")
-        return
+        return None
 
     if not file_path.endswith(".csv"):
         print_error("Expected CSV file")
-        return
+        return None
 
     with open(file_path, "r", newline="") as f:
         reader = csv.DictReader(f)

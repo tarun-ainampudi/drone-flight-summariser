@@ -129,4 +129,7 @@ class LogParser:
                 print_debug(f"Unhandled parsing: {obj}, Reason: {reason}")
         else:
             error_msg = f"Message: {", ".join(errors)}, Object: {obj}"
-            self.errors.append(error_msg)
+            self.errors.append({
+                "message": ", ".join(errors),
+                "data": obj
+            })
