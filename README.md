@@ -58,16 +58,25 @@ cd drone-flight-summariser
 chmod +x start.sh
 ./start.sh
 ```
+#### OR
+```bash
+export PYTHONPATH="$(pwd)"
+python app/main.py
+```
 
 ### Windows
 
 ```bat
 start.bat
 ```
-### Python
-
-```bash
-export PYTHONPATH="$(pwd)"
+#### CMD
+```bat
+set "PYTHONPATH=%CD%"
+python app\main.py
+```
+#### PowerShell
+```ps
+$env:PYTHONPATH = (Get-Location).Path
 python app/main.py
 ```
 
