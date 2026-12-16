@@ -22,14 +22,17 @@ def parse_args():
 
 def event_summary(tracker: DroneTracker, evt: DroneEvent):
 
+    if not tracker.plan.drone_id == evt.drone_id:
+        return
+
     altitude = tracker.check_altitude(evt.altitude_m)
     if altitude - 10 > 0:
         max_alt_diff = tracker.plan.rules.max_altitude_m - altitude
-        print_warn(f"Flying {max_alt_diff:.2f}m below the maximum height")
+        print_warn(f"Flying {max_alt_diff:.2f}m above the planned height")
     elif altitude > -10 and altitude < 10:
         print_info("Flying at planned height")
     else:
-        print_warn(f"Flying {abs(altitude):.2f}m below the planned height")
+        print_info(f"Flying {abs(altitude):.2f}m below the planned height")
 
     speed_unit = evt.speed_unit
     speed = tracker.check_speed(evt.speed, speed_unit)
@@ -60,6 +63,11 @@ def event_summary(tracker: DroneTracker, evt: DroneEvent):
     distance_from_home = tracker.distance_from_home(position)
     if distance_from_home > 25:
         print_info(f"{distance_from_home:.2f}m away from home") 
+
+    pt_notes = evt.pilot_notes
+    if pt_notes != "":
+        print_info(f"Pilot Notes: {pt_notes}")
+
 
 def main():
 
