@@ -31,8 +31,8 @@ def event_summary(tracker: DroneTracker, evt: DroneEvent):
     else:
         print_warn(f"Flying {abs(altitude):.2f}m below the planned height")
 
-    speed = tracker.check_speed(evt.speed)
     speed_unit = evt.speed_unit
+    speed = tracker.check_speed(evt.speed, speed_unit)
     if speed > 0:
         print_warn(f"Flying {speed:.2f}{speed_unit} above the maximum speed")
 

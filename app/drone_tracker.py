@@ -10,7 +10,10 @@ class DroneTracker:
     def check_altitude(self, curr_altitude):
         return curr_altitude - self.plan.planned_altitude_m
 
-    def check_speed(self, curr_speed):
+    def check_speed(self, curr_speed, curr_speed_unit):
+        if curr_speed_unit == "km/h":
+            max_speed_kmh = (self.plan.rules.max_speed_mps * 18) / 5
+            return curr_speed - max_speed_kmh
         return curr_speed - self.plan.rules.max_speed_mps
 
     def check_battery(self, curr_battery_pct):

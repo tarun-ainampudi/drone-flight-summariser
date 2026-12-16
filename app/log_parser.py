@@ -15,7 +15,7 @@ class LogParser:
         default_longitude=None,
         default_altitude_m=None,
         default_speed=None,
-        default_speed_unit="m/s",
+        default_speed_unit=None,
         default_battery_pct=None,
         default_pilot_notes="",
     ):
